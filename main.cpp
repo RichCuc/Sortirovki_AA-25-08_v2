@@ -9,6 +9,7 @@
 #include <string>
 #include <utility>
 #include <vector>
+#include <unordered_map>
 
 #include "GnomeSort_Zykov.h"
 #include "Radix.h"
