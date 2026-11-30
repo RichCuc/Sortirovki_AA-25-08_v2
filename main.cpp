@@ -37,8 +37,8 @@ int main()
     std::unordered_map<std::string, method> methods;
     ADD(StdSort, methods);
     ADD(gnomeSort, methods)
-    //сюда вписать свои метод
-    
+    ADD(radixSort, methods);
+
     std::ifstream list("files.txt");
     std::vector<std::string> files;
     std::string filename;

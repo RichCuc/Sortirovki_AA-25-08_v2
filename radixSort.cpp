@@ -4,6 +4,8 @@
 #include <format>
 #include <string>
 
+
+
 static void sortDigits(std::vector<int>& a)
 {
     if (a.empty())
@@ -36,27 +38,23 @@ static void sortDigits(std::vector<int>& a)
 
 std::vector<double> radixSort(std::vector<double> arr)
 {
-    int decimalPlaces = 0;
+    int scale = 1;
 
     for (double value : arr)
     {
-        value = std::abs(value);
-        int whole = value;
-        int fullLength = std::format("{}", value).size();
-        int intLength = std::to_string(whole).size();
-        int after = fullLength - intLength - 1;
-        decimalPlaces = std::max(decimalPlaces, after);
+        while (std::round(value * scale) / scale != value)
+        {
+            scale *= 10;
+        }
     }
-
-    int scale = std::pow(10, decimalPlaces);
 
     std::vector<int> positive;
     std::vector<int> negative;
 
     for (double value : arr)
     {
-        int number = std::llround(value * scale);
-
+        int number = std::round(value * scale);
+        
         if (number < 0)
             negative.push_back(-number);
         else
