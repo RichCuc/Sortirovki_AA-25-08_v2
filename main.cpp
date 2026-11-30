@@ -17,47 +17,26 @@
 #include "ShakerSort_Anisimov.h"
 
 using Array = std::vector<double>;
+using method = std::vector<double> (*)(std::vector<double>);
 
-Array runSort(Array arr, std::size_t number)
+#define ADD(m, ms) AddMethod(#m, m, ms);
+
+void AddMethod (const std::string& name, method m, std::unordered_map<std::string, method>& ms)
 {
-    switch (number)
-    {
-        case 0:
-            std::sort(arr.begin(), arr.end());
-            return arr;
-
-        case 1:
-            return radixSort(std::move(arr));
-
-        case 2:
-            return CombSort(std::move(arr));
-
-        case 3:
-            heap_sort(arr.data(), static_cast<int>(arr.size()));
-            return arr;
-
-        case 4:
-            return gnomeSort(std::move(arr));
-
-        case 5:
-            return shakerSort(std::move(arr));
-
-        default:
-            throw std::out_of_range("Неизвестная сортировка");
-    }
+    ms.emplace(name, m);
 }
 
+Array StdSort(Array arr)
+{
+    std::sort(arr.begin(), arr.end());
+    return arr;
+}
 int main()
 {
-    const std::vector<std::string> methods = {
-        "std::sort",
-        "Radix",
-        "Comb",
-        "Heap",
-        "Gnome",
-        "Shaker"
-    };
-
+    std::unordered_map<std::string, method> methods;
+    ADD(StdSort, methods);
+    //сюда вписать свои методы
+    
     std::ifstream list("files.txt");
     std::vector<std::string> files;
     std::string filename;
@@ -92,11 +71,10 @@ int main()
               << std::left << std::setw(fileWidth) << "File"
               << std::right << std::setw(countWidth) << "Count";
 
-    for (const std::string& method : methods)
+    for (auto [n, m]: methods)
     {
-        std::cout << std::setw(timeWidth) << method;
+        std::cout << std::setw(timeWidth) << n;
     }
-
     std::cout << '\n' << line << '\n'
               << std::fixed << std::setprecision(6);
 
@@ -147,13 +125,13 @@ int main()
         Array expected = original;
         std::sort(expected.begin(), expected.end());
 
-        for (std::size_t i = 0; i < methodCount; ++i)
+        for (auto [n, m]: methods)
         {
             Array arr = original;
 
             const auto start = std::chrono::steady_clock::now();
 
-            arr = runSort(std::move(arr), i);
+            arr = m(arr);
 
             const auto finish = std::chrono::steady_clock::now();
 
