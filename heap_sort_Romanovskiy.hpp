@@ -1,7 +1,9 @@
 #ifndef HEAP_SORT_HPP
 #define HEAP_SORT_HPP
 
+#include <vector>
+
 template <typename T>
-void heap_sort(T* a, int size);
+std::vector<T> heap_sort(std::vector<T> a);
 
 #endif

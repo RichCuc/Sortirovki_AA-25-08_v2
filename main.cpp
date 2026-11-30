@@ -36,6 +36,7 @@ int main()
 {
     std::unordered_map<std::string, method> methods;
     ADD(StdSort, methods);
+    ADD(heap_sort<double>, methods);
     ADD(gnomeSort, methods)
     ADD(radixSort, methods);
 
