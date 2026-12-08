@@ -45,8 +45,9 @@ void heapify(vector<T>& a, int size, int i)
 }
 
 template <typename T>
-void build_heap(vector<T>& a, int size)
+void build_heap(vector<T>& a)
 {
+    int size = static_cast<int>(a.size());
     for (int i = size / 2 - 1; i >= 0; i--)
     {
         heapify(a, size, i);
@@ -57,17 +58,17 @@ void build_heap(vector<T>& a, int size)
 template <typename T>
 vector<T> heap_sort(vector<T> a)
 {
-int size = static_cast<int>(a.size());
+    int size = static_cast<int>(a.size());
 
-build_heap(a, size);
+    build_heap(a);
 
-for (int i = size - 1; i > 0; i--)
-{
-    swap(a[i], a[0]);
-    heapify(a, i, 0);
-}
+    for (int i = size - 1; i > 0; i--)
+    {
+        swap(a[i], a[0]);
+        heapify(a, i, 0);
+    }
 
-return a;
+    return a;
 }
 
 
